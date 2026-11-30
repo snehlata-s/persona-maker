@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Persona Maker</title>
+  <style>
+    /* ===== Colors and sizes we use everywhere ===== */
+    :root {
+      color-scheme: light;
+      --bg: #fbf6ef;           /* soft cream page background */
+      --panel: #ffffff;        /* white boxes */
+      --ink: #2b2420;          /* main text */
+      --muted: #6f645c;        /* grey text */
+      --line: #eadfd3;         /* thin borders */
+      --input-line: #d9cbbd;   /* borders of form boxes */
+      --accent: #d2601a;       /* main orange color */
+      --accent-dark: #a8480f;  /* darker orange for text */
+      --accent-soft: #fdeedf;  /* very light orange */
+      --gold-soft: #fff6dc;    /* light gold for the "How we can help" box */
+      --gold-line: #f1d98f;
+      --radius: 14px;
+      --shadow: 0 2px 6px rgba(60, 35, 15, 0.06), 0 10px 30px rgba(60, 35, 15, 0.08);
+      /* Only fonts that are already on the computer. Nothing from the internet. */
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-quote: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    /* ===== Page title ===== */
+    .site-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.9rem;
+      letter-spacing: -0.01em;
+    }
+    .site-header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* ===== Two columns: form on the left, card on the right ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== The form ===== */
+    .form-panel { padding: 24px; }
+    .form-panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+    }
+
+    .field { margin: 0 0 14px; }
+    .field > label,
+    .field > legend {
+      display: block;
+      margin-bottom: 5px;
+      padding: 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .field > .small-label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      font: inherit;
+      color: inherit;
+      background: #fffdfb;
+      border: 1px solid var(--input-line);
+      border-radius: 9px;
+    }
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(210, 96, 26, 0.18);
+    }
+    ::placeholder { color: #a99c90; }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    /* Tick boxes for the channels */
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      background: #fffdfb;
+      border: 1px solid var(--input-line);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .check input {
+      margin: 0;
+      accent-color: var(--accent);
+    }
+    .check:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* ===== Buttons ===== */
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 3px solid rgba(210, 96, 26, 0.35);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--accent-dark);
+    }
+    .btn-secondary:hover { background: var(--accent-soft); }
+
+    /* Short message under the buttons */
+    .message {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      border-radius: 9px;
+    }
+    .message:empty { display: none; }
+
+    /* ===== The persona card ===== */
+    .card-panel { overflow: hidden; }
+
+    .empty-state {
+      margin: 24px;
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+    }
+    .empty-state strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .persona-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 28px 28px 22px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .avatar {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .label {
+      margin: 0 0 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+    .persona-top h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .meta {
+      margin: 4px 0 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .persona-body { padding: 24px 28px 28px; }
+
+    .quote {
+      margin: 0 0 22px;
+      padding-left: 16px;
+      font-family: var(--font-quote);
+      font-style: italic;
+      font-size: 1.3rem;
+      line-height: 1.45;
+      border-left: 4px solid var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .persona-body section { margin-bottom: 20px; }
+    .persona-body h3 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+    .persona-body p {
+      margin: 0;
+      white-space: pre-line;   /* keep the line breaks the person typed */
+      overflow-wrap: anywhere;
+    }
+    .persona-body ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .persona-body li {
+      margin-bottom: 3px;
+      overflow-wrap: anywhere;
+    }
+    .persona-body li::marker { color: var(--accent); }
+
+    /* Goals and Problems side by side (they stack when there is no space) */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0 24px;
+    }
+
+    /* Channels as small colored labels */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 4px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #f5cfae;
+      border-radius: 999px;
+    }
+
+    /* The highlighted "How we can help" box */
+    .persona-body .help {
+      margin-bottom: 0;
+      padding: 16px 18px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      border-radius: 12px;
+    }
+
+    .site-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ===== Small screens (phones and tablets) ===== */
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 20px 16px 32px; }
+      .site-header h1 { font-size: 1.6rem; }
+      .form-panel { padding: 18px; }
+      .persona-top { padding: 22px 18px 18px; gap: 14px; }
+      .avatar { width: 60px; height: 60px; font-size: 1.4rem; }
+      .persona-top h2 { font-size: 1.45rem; }
+      .persona-body { padding: 20px 18px 22px; }
+    }
+
+    /* ===== Printing: only the card prints ===== */
+    @page { margin: 12mm; }
+    @media print {
+      html { font-size: 13.5px; }
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .site-header,
+      .form-panel,
+      .site-footer { display: none !important; }
+      .layout { display: block; margin: 0; }
+      .card-panel { box-shadow: none; }
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .persona-body section,
+      .quote { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <h1>Customer Persona Maker</h1>
+      <p>Fill in the form, click "Make Persona", and get a customer card you can print.</p>
+    </header>
+
+    <main class="layout">
+
+      <!-- ===== LEFT SIDE: the form ===== -->
+      <section class="panel form-panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">About your customer</h2>
+
+        <!-- autocomplete="off" asks the browser not to remember what people type -->
+        <form id="personaForm" autocomplete="off">
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="For example: Priya Sharma">
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="1" max="120" placeholder="34">
+            </div>
+            <div class="field">
+              <label for="job">Job</label>
+              <input type="text" id="job" placeholder="For example: School teacher">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="For example: Dayton, Ohio">
+          </div>
+
+          <div class="field">
+            <label for="bio">Short bio</label>
+            <textarea id="bio" placeholder="2 or 3 sentences about this person"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="goals">Goals</label>
+            <textarea id="goals" placeholder="One goal per line"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="problems">Problems (pain points)</label>
+            <textarea id="problems" placeholder="One problem per line"></textarea>
+          </div>
+
+          <fieldset class="field">
+            <legend>Favorite channels</legend>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="channel" value="Instagram"> Instagram</label>
+              <label class="check"><input type="checkbox" name="channel" value="Facebook"> Facebook</label>
+              <label class="check"><input type="checkbox" name="channel" value="YouTube"> YouTube</label>
+              <label class="check"><input type="checkbox" name="channel" value="Google"> Google</label>
+              <label class="check"><input type="checkbox" name="channel" value="WhatsApp"> WhatsApp</label>
+              <label class="check"><input type="checkbox" name="channel" value="Email"> Email</label>
+            </div>
+            <label for="otherChannel" class="small-label">Other channels</label>
+            <input type="text" id="otherChannel" placeholder="For example: Radio, Newspaper (use commas)">
+          </fieldset>
+
+          <div class="field">
+            <label for="buy">What makes them buy</label>
+            <textarea id="buy" placeholder="One reason per line"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="quote">Quote</label>
+            <input type="text" id="quote" placeholder="Something this person might say">
+          </div>
+
+          <div class="field">
+            <label for="help">How we can help</label>
+            <textarea id="help" placeholder="Our marketing message for this person"></textarea>
+          </div>
+
+          <div class="buttons">
+            <button type="button" id="fillExample" class="btn-secondary">Fill example</button>
+            <button type="submit" class="btn-primary">Make Persona</button>
+            <button type="button" id="printButton" class="btn-secondary">Print / Save as PDF</button>
+          </div>
+
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ===== RIGHT SIDE: the persona card ===== -->
+      <section id="cardPanel" class="panel card-panel" aria-label="Persona card">
+
+        <div id="emptyState" class="empty-state">
+          <strong>Your persona will show here.</strong>
+          Fill in the form and click "Make Persona".
+        </div>
+
+        <article id="persona" hidden>
+          <header class="persona-top">
+            <div id="pAvatar" class="avatar" aria-hidden="true"></div>
+            <div>
+              <p class="label">Customer persona</p>
+              <h2 id="pName"></h2>
+              <p id="pMeta" class="meta"></p>
+            </div>
+          </header>
+
+          <div class="persona-body">
+            <blockquote id="pQuote" class="quote"></blockquote>
+
+            <section id="secBio">
+              <h3>About</h3>
+              <p id="pBio"></p>
+            </section>
+
+            <div class="two-col">
+              <section id="secGoals">
+                <h3>Goals</h3>
+                <ul id="pGoals"></ul>
+              </section>
+              <section id="secProblems">
+                <h3>Problems</h3>
+                <ul id="pProblems"></ul>
+              </section>
+            </div>
+
+            <section id="secChannels">
+              <h3>Favorite channels</h3>
+              <div id="pChannels" class="chips"></div>
+            </section>
+
+            <section id="secBuy">
+              <h3>What makes them buy</h3>
+              <ul id="pBuy"></ul>
+            </section>
+
+            <section id="secHelp" class="help">
+              <h3>How we can help</h3>
+              <p id="pHelp"></p>
+            </section>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">Nothing you type is saved or sent. It stays on this page.</footer>
+  </div>
+
+  <script>
+    // ===== Customer Persona Maker =====
+    // Everything happens inside this page. Nothing is saved or sent anywhere.
+
+    // The example customer for the "Fill example" button (an Indian sweets shop).
+    const example = {
+      name: 'Priya Sharma',
+      age: '34',
+      job: 'School teacher',
+      city: 'Dayton, Ohio',
+      bio: 'Mother of two. Moved from India to the US and misses the sweets from home. ' +
+           'Buys sweets for festivals, birthdays and family visits.',
+      goals: [
+        'Fresh sweets for Diwali',
+        'Nice gift boxes for relatives',
+        'Healthier options for her kids'
+      ],
+      problems: [
+        'Shops sell old stock',
+        'Long lines at festival time',
+        'Worries about too much sugar'
+      ],
+      channels: ['Instagram', 'WhatsApp', 'Google'],
+      buy: [
+        'Made fresh every day',
+        'Good Google reviews',
+        'Ready gift boxes',
+        'Home delivery'
+      ],
+      quote: "I want sweets that taste like my mother's kitchen.",
+      help: 'Fresh sweets made every morning, ready Diwali gift boxes, low-sugar choices, ' +
+            'and easy ordering on WhatsApp with home delivery.'
+    };
+
+    // Small helper: find an element on the page by its id.
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    // Show a short message under the buttons. An empty text hides the message.
+    function showMessage(text) {
+      byId('message').textContent = text;
+    }
+
+    // Turn a big text box into a list: one item per line.
+    // Empty lines are skipped. A "- " or "• " at the start of a line is removed.
+    function toList(text) {
+      return text
+        .split('\n')
+        .map(line => line.replace(/^\s*[-*•]\s+/, '').trim())
+        .filter(line => line !== '');
+    }
+
+    // Put items into a list on the card, as bullet points.
+    function fillList(listId, items) {
+      const list = byId(listId);
+      list.replaceChildren(); // remove the old items first
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item; // plain text: shows exactly what was typed
+        list.appendChild(li);
+      });
+    }
+
+    // Hide a card section when it has nothing to show.
+    function showSection(sectionId, hasContent) {
+      byId(sectionId).hidden = !hasContent;
+    }
+
+    // First letters of the first and last name, for the circle. "Priya Sharma" -> "PS"
+    // Signs like & or < are skipped, so only real letters (or numbers) are used.
+    function getInitials(name) {
+      const letters = name
+        .split(/\s+/)
+        .map(word => (word.match(/[\p{L}\p{N}]/u) || [''])[0])
+        .filter(letter => letter !== '');
+      if (letters.length === 0) return '?';
+      const first = letters[0];
+      const last = letters.length > 1 ? letters[letters.length - 1] : '';
+      return (first + last).toUpperCase();
+    }
+
+    // "Fill example" button: put the example customer into the form.
+    function fillExample() {
+      byId('name').value = example.name;
+      byId('age').value = example.age;
+      byId('job').value = example.job;
+      byId('city').value = example.city;
+      byId('bio').value = example.bio;
+      byId('goals').value = example.goals.join('\n');
+      byId('problems').value = example.problems.join('\n');
+      byId('buy').value = example.buy.join('\n');
+      byId('quote').value = example.quote;
+      byId('help').value = example.help;
+
+      document.querySelectorAll('input[name="channel"]').forEach(box => {
+        box.checked = example.channels.includes(box.value);
+      });
+      byId('otherChannel').value = '';
+
+      showMessage('Example added. Now click "Make Persona".');
+    }
+
+    // "Make Persona" button: read the form and build the card.
+    function makePersona() {
+      // 1. Read what the person typed.
+      const name = byId('name').value.trim();
+      const age = byId('age').value.trim();
+      const job = byId('job').value.trim();
+      const city = byId('city').value.trim();
+      const bio = byId('bio').value.trim();
+      const goals = toList(byId('goals').value);
+      const problems = toList(byId('problems').value);
+      const buy = toList(byId('buy').value);
+      const quote = byId('quote').value.trim();
+      const help = byId('help').value.trim();
+
+      // Channels = the ticked boxes + the "Other" box (split at the commas).
+      const ticked = Array.from(document.querySelectorAll('input[name="channel"]:checked'))
+        .map(box => box.value);
+      const others = byId('otherChannel').value
+        .split(',')
+        .map(text => text.trim())
+        .filter(text => text !== '');
+      const channels = ticked.concat(others);
+
+      // 2. We need at least a name.
+      if (name === '') {
+        showMessage('Please add a name first.');
+        byId('name').focus();
+        return;
+      }
+
+      // 3. Top of the card: circle, name, and "age · job · city".
+      byId('pAvatar').textContent = getInitials(name);
+      byId('pName').textContent = name;
+
+      const metaParts = [];
+      if (age !== '') metaParts.push(age === '1' ? '1 year old' : age + ' years old');
+      if (job !== '') metaParts.push(job);
+      if (city !== '') metaParts.push(city);
+      byId('pMeta').textContent = metaParts.join(' · ');
+      byId('pMeta').hidden = metaParts.length === 0;
+
+      // 4. The quote. Add quote marks only if the person did not type them.
+      let quoteText = quote;
+      if (quote !== '' && !/^["“'‘]/.test(quote)) {
+        quoteText = '“' + quote + '”';
+      }
+      byId('pQuote').textContent = quoteText;
+      byId('pQuote').hidden = quote === '';
+
+      // 5. The sections. Empty ones are hidden.
+      byId('pBio').textContent = bio;
+      showSection('secBio', bio !== '');
+
+      fillList('pGoals', goals);
+      showSection('secGoals', goals.length > 0);
+
+      fillList('pProblems', problems);
+      showSection('secProblems', problems.length > 0);
+
+      const chipBox = byId('pChannels');
+      chipBox.replaceChildren();
+      channels.forEach(channel => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = channel;
+        chipBox.appendChild(chip);
+      });
+      showSection('secChannels', channels.length > 0);
+
+      fillList('pBuy', buy);
+      showSection('secBuy', buy.length > 0);
+
+      byId('pHelp').textContent = help;
+      showSection('secHelp', help !== '');
+
+      // 6. Show the card instead of the grey message.
+      byId('emptyState').hidden = true;
+      byId('persona').hidden = false;
+      showMessage('Your persona card is ready.');
+
+      // On a phone the card is below the form, so scroll down to it.
+      if (window.matchMedia('(max-width: 860px)').matches) {
+        byId('cardPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // "Print / Save as PDF" button: open the browser's print window.
+    function printPersona() {
+      if (byId('persona').hidden) {
+        showMessage('Please click "Make Persona" first.');
+        return;
+      }
+      showMessage('');
+      window.print();
+    }
+
+    // Connect the buttons to the code above.
+    byId('fillExample').addEventListener('click', fillExample);
+    byId('printButton').addEventListener('click', printPersona);
+    byId('personaForm').addEventListener('submit', event => {
+      event.preventDefault(); // stay on this page, do not send the form anywhere
+      makePersona();
+    });
+  </script>
+</body>
+</html>
