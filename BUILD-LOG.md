@@ -3,7 +3,7 @@
 ## Nov 30 - Version 1
 - I asked: a plan for a one-page Customer Persona Maker (form on the left, card on the right, Fill example, Make Persona, Print / Save as PDF).
 - The plan said: one file (index.html), all fields from CLAUDE.md, an example customer of an Indian sweets shop from Pune, orange design, nothing saved or sent.
-- I changed: the example customer now lives in Dayton, Ohio. She is an Indian in the US who misses sweets from home. My target customers are Indian families in the US.
+- I changed: the example customer now lives in Dayton, Ohio. She is an Indian in the US who misses sweets from home. I changed it to Dayton, Ohio because my target customers are Indian families in the US.
 - How I built: I used Plan mode first, read the plan, changed it, then accepted it with Accept edits.
 - What did not work: Print preview did not show inside the Claude app ("This app doesn't support print preview"). I tested printing in Chrome instead, and it worked.
 - What I checked by hand:
