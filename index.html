@@ -8,22 +8,21 @@
     /* ===== Colors and sizes we use everywhere ===== */
     :root {
       color-scheme: light;
-      --bg: #fbf6ef;           /* soft cream page background */
-      --panel: #ffffff;        /* white boxes */
-      --ink: #2b2420;          /* main text */
-      --muted: #6f645c;        /* grey text */
-      --line: #eadfd3;         /* thin borders */
-      --input-line: #d9cbbd;   /* borders of form boxes */
-      --accent: #d2601a;       /* main orange color */
-      --accent-dark: #a8480f;  /* darker orange for text */
-      --accent-soft: #fdeedf;  /* very light orange */
-      --gold-soft: #fff6dc;    /* light gold for the "How we can help" box */
-      --gold-line: #f1d98f;
+      --bg: #f3f6fb;            /* very light blue-grey page background */
+      --panel: #ffffff;         /* white boxes */
+      --ink: #172036;           /* main text (very dark blue) */
+      --muted: #5b6478;         /* grey text */
+      --line: #dde5f0;          /* thin borders */
+      --input-line: #c8d3e3;    /* borders of form boxes */
+      --accent: #1e3160;        /* navy (buttons, headings, bullets) */
+      --accent-dark: #172649;   /* deep navy (side strip, help box, button hover) */
+      --accent-soft: #eff6ff;   /* very light blue (tiles, labels) */
+      --accent-line: #bfdbfe;   /* light blue borders */
+      --accent-light: #bfdbfe;  /* light blue text on dark blue */
       --radius: 14px;
-      --shadow: 0 2px 6px rgba(60, 35, 15, 0.06), 0 10px 30px rgba(60, 35, 15, 0.08);
+      --shadow: 0 2px 6px rgba(30, 58, 138, 0.06), 0 10px 30px rgba(30, 58, 138, 0.08);
       /* Only fonts that are already on the computer. Nothing from the internet. */
       --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-quote: Georgia, "Times New Roman", serif;
     }
 
     * { box-sizing: border-box; }
@@ -107,7 +106,7 @@
       padding: 9px 11px;
       font: inherit;
       color: inherit;
-      background: #fffdfb;
+      background: #fbfcff;
       border: 1px solid var(--input-line);
       border-radius: 9px;
     }
@@ -119,9 +118,9 @@
     textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(210, 96, 26, 0.18);
+      box-shadow: 0 0 0 3px rgba(30, 49, 96, 0.18);
     }
-    ::placeholder { color: #a99c90; }
+    ::placeholder { color: #94a0b4; }
 
     fieldset {
       border: 0;
@@ -142,7 +141,7 @@
       gap: 6px;
       padding: 6px 12px;
       font-size: 0.95rem;
-      background: #fffdfb;
+      background: #fbfcff;
       border: 1px solid var(--input-line);
       border-radius: 999px;
       cursor: pointer;
@@ -172,7 +171,7 @@
       cursor: pointer;
     }
     button:focus-visible {
-      outline: 3px solid rgba(210, 96, 26, 0.35);
+      outline: 3px solid rgba(30, 49, 96, 0.35);
       outline-offset: 2px;
     }
     .btn-primary {
@@ -194,21 +193,26 @@
       margin: 14px 0 0;
       padding: 10px 12px;
       font-size: 0.95rem;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-line);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
       border-radius: 9px;
     }
     .message:empty { display: none; }
 
     /* ===== The persona card ===== */
-    .card-panel { overflow: hidden; }
+    .card-panel {
+      overflow: hidden;
+      border-color: var(--accent-line);
+      border-radius: 20px;
+      container-type: inline-size; /* lets the card change its layout when it is narrow */
+    }
 
     .empty-state {
       margin: 24px;
       padding: 48px 24px;
       text-align: center;
       color: var(--muted);
-      border: 2px dashed var(--line);
+      border: 2px dashed var(--accent-line);
       border-radius: 12px;
     }
     .empty-state strong {
@@ -218,66 +222,111 @@
       color: var(--ink);
     }
 
-    .persona-top {
+    /* Two columns: a dark side strip on the left, the details on the right */
+    #persona {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    /* --- Left: the dark blue side strip --- */
+    .persona-side {
       display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 28px 28px 22px;
-      background: var(--accent-soft);
-      border-bottom: 1px solid var(--line);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 28px 22px;
+      color: #fff;
+      background: var(--accent-dark);
     }
     .avatar {
       flex: none;
       display: grid;
       place-items: center;
-      width: 76px;
-      height: 76px;
-      font-size: 1.8rem;
+      width: 84px;
+      height: 84px;
+      font-size: 2rem;
       font-weight: 700;
-      color: #fff;
-      background: var(--accent);
-      border-radius: 50%;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-radius: 20px;   /* rounded square */
     }
+    .side-text { min-width: 0; }
     .label {
       margin: 0 0 2px;
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-dark);
+      color: var(--accent-light);
     }
-    .persona-top h2 {
+    .persona-side h2 {
       margin: 0;
-      font-size: 1.7rem;
+      font-size: 1.5rem;
       line-height: 1.2;
+      color: #fff;
       overflow-wrap: anywhere;
     }
     .meta {
       margin: 4px 0 0;
-      color: var(--muted);
+      color: #dbeafe;
       overflow-wrap: anywhere;
     }
 
-    .persona-body { padding: 24px 28px 28px; }
+    /* Favorite channels, inside the side strip */
+    .side-channels {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .side-channels h3 {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 4px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 999px;
+      overflow-wrap: anywhere;
+    }
+
+    /* --- Right: quote, about, tiles and "How we can help" --- */
+    .persona-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 26px;
+    }
 
     .quote {
-      margin: 0 0 22px;
-      padding-left: 16px;
-      font-family: var(--font-quote);
-      font-style: italic;
-      font-size: 1.3rem;
-      line-height: 1.45;
-      border-left: 4px solid var(--accent);
+      margin: 0;
+      padding: 0 0 14px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--accent-dark);
+      border-bottom: 2px solid var(--accent-line);
       overflow-wrap: anywhere;
     }
 
-    .persona-body section { margin-bottom: 20px; }
+    .persona-body section { margin: 0; }
     .persona-body h3 {
       margin: 0 0 6px;
       font-size: 0.8rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent-dark);
+      color: var(--accent);
     }
     .persona-body p {
       margin: 0;
@@ -294,36 +343,49 @@
     }
     .persona-body li::marker { color: var(--accent); }
 
-    /* Goals and Problems side by side (they stack when there is no space) */
+    /* Goals and Problems side by side.
+       If one is empty, the other uses the full width. On a narrow card they stack. */
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0 24px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
     }
 
-    /* Channels as small colored labels */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      padding: 4px 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent-dark);
+    /* Very light blue boxes (tiles) */
+    .tile {
+      padding: 14px 16px;
       background: var(--accent-soft);
-      border: 1px solid #f5cfae;
-      border-radius: 999px;
+      border: 1px solid var(--accent-line);
+      border-radius: 14px;
     }
 
-    /* The highlighted "How we can help" box */
+    /* The dark blue "How we can help" box */
     .persona-body .help {
-      margin-bottom: 0;
       padding: 16px 18px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-line);
-      border-radius: 12px;
+      color: #fff;
+      background: var(--accent-dark);
+      border-radius: 14px;
+    }
+    .persona-body .help h3 { color: var(--accent-light); }
+
+    /* The card when it is narrow (a phone or a small window) */
+    @container (max-width: 600px) {
+      #persona { grid-template-columns: 1fr; }   /* the side strip moves to the top */
+      .persona-side {
+        flex-direction: row;
+        padding: 22px;
+      }
+    }
+    @container (max-width: 460px) {
+      .persona-side { padding: 20px 18px; }
+      .avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.4rem;
+        border-radius: 16px;
+      }
+      .persona-side h2 { font-size: 1.35rem; }
+      .persona-body { padding: 20px 18px 22px; }
     }
 
     .site-footer {
@@ -341,10 +403,6 @@
       .page { padding: 20px 16px 32px; }
       .site-header h1 { font-size: 1.6rem; }
       .form-panel { padding: 18px; }
-      .persona-top { padding: 22px 18px 18px; gap: 14px; }
-      .avatar { width: 60px; height: 60px; font-size: 1.4rem; }
-      .persona-top h2 { font-size: 1.45rem; }
-      .persona-body { padding: 20px 18px 22px; }
     }
 
     /* ===== Printing: only the card prints ===== */
@@ -468,15 +526,23 @@
         </div>
 
         <article id="persona" hidden>
-          <header class="persona-top">
+
+          <!-- Left: dark blue side strip -->
+          <header class="persona-side">
             <div id="pAvatar" class="avatar" aria-hidden="true"></div>
-            <div>
+            <div class="side-text">
               <p class="label">Customer persona</p>
               <h2 id="pName"></h2>
               <p id="pMeta" class="meta"></p>
+
+              <section id="secChannels" class="side-channels">
+                <h3>Favorite channels</h3>
+                <div id="pChannels" class="chips"></div>
+              </section>
             </div>
           </header>
 
+          <!-- Right: the details -->
           <div class="persona-body">
             <blockquote id="pQuote" class="quote"></blockquote>
 
@@ -485,23 +551,18 @@
               <p id="pBio"></p>
             </section>
 
-            <div class="two-col">
-              <section id="secGoals">
+            <div id="twoCol" class="two-col">
+              <section id="secGoals" class="tile">
                 <h3>Goals</h3>
                 <ul id="pGoals"></ul>
               </section>
-              <section id="secProblems">
+              <section id="secProblems" class="tile">
                 <h3>Problems</h3>
                 <ul id="pProblems"></ul>
               </section>
             </div>
 
-            <section id="secChannels">
-              <h3>Favorite channels</h3>
-              <div id="pChannels" class="chips"></div>
-            </section>
-
-            <section id="secBuy">
+            <section id="secBuy" class="tile">
               <h3>What makes them buy</h3>
               <ul id="pBuy"></ul>
             </section>
@@ -588,7 +649,7 @@
       byId(sectionId).hidden = !hasContent;
     }
 
-    // First letters of the first and last name, for the circle. "Priya Sharma" -> "PS"
+    // First letters of the first and last name, for the box on the card. "Priya Sharma" -> "PS"
     // Signs like & or < are skipped, so only real letters (or numbers) are used.
     function getInitials(name) {
       const letters = name
@@ -652,7 +713,7 @@
         return;
       }
 
-      // 3. Top of the card: circle, name, and "age · job · city".
+      // 3. Side strip: initials box, name, "age · job · city", and the channels.
       byId('pAvatar').textContent = getInitials(name);
       byId('pName').textContent = name;
 
@@ -663,24 +724,6 @@
       byId('pMeta').textContent = metaParts.join(' · ');
       byId('pMeta').hidden = metaParts.length === 0;
 
-      // 4. The quote. Add quote marks only if the person did not type them.
-      let quoteText = quote;
-      if (quote !== '' && !/^["“'‘]/.test(quote)) {
-        quoteText = '“' + quote + '”';
-      }
-      byId('pQuote').textContent = quoteText;
-      byId('pQuote').hidden = quote === '';
-
-      // 5. The sections. Empty ones are hidden.
-      byId('pBio').textContent = bio;
-      showSection('secBio', bio !== '');
-
-      fillList('pGoals', goals);
-      showSection('secGoals', goals.length > 0);
-
-      fillList('pProblems', problems);
-      showSection('secProblems', problems.length > 0);
-
       const chipBox = byId('pChannels');
       chipBox.replaceChildren();
       channels.forEach(channel => {
@@ -690,6 +733,27 @@
         chipBox.appendChild(chip);
       });
       showSection('secChannels', channels.length > 0);
+
+      // 4. The quote. Add quote marks only if the person did not type them.
+      let quoteText = quote;
+      if (quote !== '' && !/^["“'‘]/.test(quote)) {
+        quoteText = '“' + quote + '”';
+      }
+      byId('pQuote').textContent = quoteText;
+      byId('pQuote').hidden = quote === '';
+
+      // 5. The sections on the right. Empty ones are hidden.
+      byId('pBio').textContent = bio;
+      showSection('secBio', bio !== '');
+
+      fillList('pGoals', goals);
+      showSection('secGoals', goals.length > 0);
+
+      fillList('pProblems', problems);
+      showSection('secProblems', problems.length > 0);
+
+      // Hide the Goals/Problems row when both are empty.
+      showSection('twoCol', goals.length > 0 || problems.length > 0);
 
       fillList('pBuy', buy);
       showSection('secBuy', buy.length > 0);
